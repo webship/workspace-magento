@@ -1,0 +1,13 @@
+[
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos),",
+  ".ddev.site (the admin panel at /admin),",
+  "\"` runs the command line of the store (bin/magento) in it,",
+  "` says what the store is; `--run \"",
+  "` sets up webship-js with the Magento step pack; `--run` runs the suite.",
+  "`bash cmd-magento-project.sh",
+  "`bash cmd-tools-add-users.sh",
+  "`bash cmd-tools-magento-cli.sh",
+  "`bash cmd-tools-testing.sh",
+  "in a container like every other project, with its search engine (OpenSearch) in the same project, at https://",
+  "magento` adds the same accounts."
+]
