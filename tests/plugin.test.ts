@@ -25,7 +25,7 @@ test('the manifest names the platform, and every file it names ships', () => {
   const pkg = JSON.parse(read('package.json'));
   for (const f of named) assert.ok(pkg.files.includes(f.split('/')[0]), `${f} is published with the package`);
   assert.match(pkg.version, /^1\.0\.\d+$/);
-  assert.strictEqual(pkg.devDependencies['@webship.co/workspace-plugin-api'], '^1.0.7');
+  assert.strictEqual(pkg.devDependencies['@webship.co/workspace-plugin-api'], '^1.0.14');
 });
 
 test('every command finds the workspace by itself, names its folder, and sources its args from where the installer puts them', () => {
