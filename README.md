@@ -1,5 +1,9 @@
 # @webship.co/workspace-magento
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-magento) · [GitHub](https://github.com/webship/workspace-magento) · [Issues](https://github.com/webship/workspace-magento/issues) · [Releases](https://github.com/webship/workspace-magento/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/magento) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Magento Open Source for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a
 builder that makes a real Magento Open Source store in a container, a command-line tool for the
 stores it built, the default accounts, the [Magento step pack](https://github.com/webship/magento-steps)
@@ -18,15 +22,17 @@ Only the community edition is built: Magento Open Source, on the 2.4 line. Never
 or its features, no B2B, no access keys, no account of a vendor, no marketplace extension, and no
 payment gateway or carrier that calls a service outside the store.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
-bash core/scripts/plugins.sh --require github:webship/workspace-magento   # npm install into the dashboard
+bash core/scripts/plugins.sh --require @webship.co/workspace-magento   # npm install into the dashboard
 bash core/scripts/plugins.sh --activate magento                            # plugins.magento in settings.yml
 bash core/scripts/plugins.sh --install magento                             # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure magento                           # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require magento --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
@@ -83,6 +89,19 @@ A workspace that knows none of this (Webship Workspace 1.0.8 and older) ignores 
 | `features/magento.feature` | Scenarios for the dashboard's own browser suite |
 
 The `workspacePlugin` block in `package.json` is the manifest the installer reads.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Magento (the build makes them with its own tools).
+
+| User | Role in Magento | What they can do |
+| --- | --- | --- |
+| `administrator` | admin role Administrators | Everything |
+| `sales` | admin role Sales (custom) | Orders, invoices, customers |
+| `customer` | Customer | Storefront account, orders |
+| `shopper` | Customer | Second customer |
+
+Roles as Magento documents them: https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles
 
 ## The commands
 
